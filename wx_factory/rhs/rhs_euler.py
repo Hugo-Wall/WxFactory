@@ -58,6 +58,9 @@ class RhsEuler:
         if config.case_number in (41, 410, 411, 412, 413):
             self.scalar_indices += [5, 6]
             self.log_scalar_indices += [5]
+        elif config.case_number in (1001,):
+            self.scalar_indices += [5, 6, 7]
+            self.log_scalar_indices += [5]
         self.rho_theta_position = self.scalar_indices.index(4)
         # The flux form keeps the rho*theta flux divergence computed with the other scalars.
         self.product_rule_rho_theta = config.vertical_rho_theta_form == "product_rule"
