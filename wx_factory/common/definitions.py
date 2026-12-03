@@ -4,6 +4,7 @@ gravity = 9.80616  # Gravitational acceleration (m s^-2)
 
 p0 = 100000.0  # reference pressure (Pa)
 Rd = 287.05  # J K-1 kg-1 ! gas constant for dry air
+Rv = 461.52 # J K-1 kg-1 ! gas constant for water vapor
 cpd = 1005.46
 cvd = cpd - Rd  # chal. spec. air sec (volume constant) [J kg-1 K-1]
 kappa = Rd / cpd

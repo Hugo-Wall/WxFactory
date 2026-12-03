@@ -9,6 +9,7 @@ from torch import Tensor
 from ..common.definitions import (
     p0,
     Rd,
+    Rv,
     cpd,
     idx_rho,
     idx_rho_theta,
@@ -115,9 +116,9 @@ class RhsSedimentation:
         )
         lower, upper = interface_slices(2, self.geom.num_solpts)
         common_face_flux = (
-            face_field.volume_jacobian[lower]
-            * face_rho_qr[lower]
-            * face_contravariant_velocity[2][lower]
+            face_field.volume_jacobian[upper]
+            * face_rho_qr[upper]
+            * face_contravariant_velocity[2][upper]
         )
         face_flux = torch.zeros_like(face[1:])
         face_flux[lower], face_flux[upper] = common_face_flux, common_face_flux
@@ -162,7 +163,7 @@ class KesslerMicrophysics:
         # z: Tensor,  # heights of solution points (m)
     ) -> None:
         f2x = 17.27
-        f5 = 237.3 * f2x * 250_000 / 1003.0
+        f5 = 237.3 * f2x * 2_500_000 / 1003.0
         xk = 0.2875  # kappa (r/cp)
         psl = p0 / 100.0  # pressure at sea level (mb)
         rhoqr = 1000.0  # density of liquid water (kg/m^3)
@@ -224,7 +225,6 @@ class KesslerMicrophysics:
         qr = torch.clamp(state[self.idx_rho_qr] * rho_inv, min=0.0)
         pk = (pressure(rho_theta) / p0) ** (Rd / cpd)
 
-        Rv = 461.52 #TODO: move to definitions.py
         theta = theta_v / (1.0 + Rd / Rv * qv)
         self._kessler(theta, qv, qc, qr, rho, pk, dt)
         assert torch.all(theta > 0.0) and not torch.isnan(theta).any(), "Potential temperature must be positive and not NaN"
