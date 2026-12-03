@@ -17,6 +17,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from .output_cartesian import OutputCartesian
+from .output_cartesian_vtu import OutputCartesianVtu
 from .output_cubesphere_fst import OutputCubesphereFst
 from .output_cubesphere_netcdf import OutputCubesphereNetcdf
 from .output_cubesphere_zarr import OutputCubesphereZarr
@@ -122,3 +123,7 @@ def _cubesphere_zarr(ctx: OutputContext) -> OutputManager:
 def _cartesian_images(ctx: OutputContext) -> OutputManager:
     """Cartesian slabs are visualised as x-z images regardless of the requested output_format."""
     return OutputCartesian(ctx.config, ctx.geometry, ctx.operators, ctx.context, ctx.metric)
+
+@register_output("cartesian", "vtu")
+def _cartesian_vtu(ctx: OutputContext) -> OutputManager:
+    return OutputCartesianVtu(ctx.config, ctx.geometry, ctx.operators, ctx.context, ctx.metric)

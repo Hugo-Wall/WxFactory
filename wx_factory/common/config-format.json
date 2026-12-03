@@ -704,7 +704,8 @@
                     "selectables": [
                         "netcdf",
                         "fst",
-                        "zarr"
+                        "zarr",
+                        "vtu"
                     ],
                     "description": "Cubed-sphere output format. netcdf requires netCDF4; fst additionally requires the external rmn and georef packages. Cartesian output uses its image writer regardless of this setting."
                 }

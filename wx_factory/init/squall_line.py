@@ -10,6 +10,7 @@ from torch import Tensor
 from ..common import Configuration
 from ..common.definitions import (
     Rd,
+    Rv,
     cpd,
     cvd,
     gravity,
@@ -19,7 +20,6 @@ from ..common.definitions import (
     p0,
 )
 
-Rv = 461.52
 
 z_tr = 12_000.0
 height = 1200.0
